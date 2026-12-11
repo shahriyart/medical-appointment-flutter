@@ -11,6 +11,7 @@ Map<String, Object?> doctorJson(
   String specialty = 'general',
   int? fee,
   String? bio,
+  String? photo,
 }) =>
     {
       'id': id,
@@ -19,6 +20,7 @@ Map<String, Object?> doctorJson(
       'clinic_name': null,
       'clinic_address': null,
       'consultation_fee': fee,
+      'photo_url': photo,
       'bio': ?bio,
     };
 

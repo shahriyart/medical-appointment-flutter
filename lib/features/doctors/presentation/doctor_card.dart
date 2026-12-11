@@ -27,7 +27,7 @@ class DoctorCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  DoctorAvatar(name: doctor.displayName),
+                  DoctorAvatar(name: doctor.displayName, photoUrl: doctor.photoUrl),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(

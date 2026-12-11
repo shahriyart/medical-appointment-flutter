@@ -14,6 +14,7 @@ _Doctor _$DoctorFromJson(Map<String, dynamic> json) => _Doctor(
   clinicAddress: json['clinic_address'] as String?,
   consultationFee: (json['consultation_fee'] as num?)?.toInt(),
   bio: json['bio'] as String?,
+  photoUrl: json['photo_url'] as String?,
 );
 
 Map<String, dynamic> _$DoctorToJson(_Doctor instance) => <String, dynamic>{
@@ -24,4 +25,5 @@ Map<String, dynamic> _$DoctorToJson(_Doctor instance) => <String, dynamic>{
   'clinic_address': instance.clinicAddress,
   'consultation_fee': instance.consultationFee,
   'bio': instance.bio,
+  'photo_url': instance.photoUrl,
 };
