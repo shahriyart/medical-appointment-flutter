@@ -1,58 +1,79 @@
 # medical_appointment_app
 
-کلاینت Flutter (قدم اول: ورود با OTP و تکمیل پروفایل). قرارداد API: سند `claude/api-contract.md` در پروژه.
+Flutter patient client for a multi-doctor medical appointment booking system. It talks to a Laravel API (Sanctum) and supports Persian (RTL) UI and the Jalali (Shamsi) calendar.
 
-> این کد هنوز **compile و تست نشده** است (Flutter SDK در محیط ساخت در دسترس نبود).
+**Features**
 
-## پیش‌نیاز
-Flutter 3.50.x (Dart 3.14). حداقل: Flutter 3.47 / Dart 3.13.
+- Mobile number + SMS OTP login
+- Profile completion
+- Doctors list and doctor details
+- Slot selection, 10-minute hold, and booking confirmation
+- My appointments
 
-## اجرا (Windows, PowerShell)
-در پوشه‌ی پروژه:
+The API contract is maintained alongside the backend, outside this repository.
+
+## Requirements
+
+Flutter 3.50.x (Dart 3.14). Minimum: Flutter 3.47 / Dart 3.13.
+
+## Running (Windows, PowerShell)
+
+From the project folder:
 
 ```powershell
 flutter --version
-flutter create . --platforms=android,web --org net.talaei --project-name medical_appointment_app
 flutter pub get
 dart run build_runner build
 flutter analyze
 flutter test
 flutter run -d chrome
-flutter run                      # گوشی یا emulator اندروید
+flutter run                      # Android phone or emulator
 flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000/api
 ```
 
-`org` را پیش از اولین انتشار قطعی کنید؛ بعداً شناسه‌ی اپ در بازار عوض نمی‌شود.
+The `android/`, `ios/` and `web/` platform folders are already in the repo. To regenerate missing platform files, run:
 
-## تنظیم اندروید (بعد از `flutter create`)
-در `android/app/src/main/AndroidManifest.xml`:
+```powershell
+flutter create . --platforms=android,ios,web --org net.talaei --project-name medical_appointment_app
+```
+
+Finalize the `org` before the first release. The app ID cannot be changed on Cafe Bazaar / Myket afterwards.
+
+## Android setup
+
+`android/app/src/main/AndroidManifest.xml` must contain:
 
 ```xml
 <uses-permission android:name="android.permission.INTERNET"/>
 <application android:allowBackup="false" ...>
 ```
 
-- بدون permission اول، build نسخه‌ی release به شبکه وصل نمی‌شود.
-- `allowBackup="false"` از خطای کلید `flutter_secure_storage` بعد از restore جلوگیری می‌کند.
-- `minSdk` باید حداقل 24 باشد.
-- آدرس `http://10.0.2.2` برای توسعه به `android:usesCleartextTraffic="true"` در manifest پوشه‌ی `debug` نیاز دارد.
+- Without the `INTERNET` permission, release builds cannot reach the network.
+- `allowBackup="false"` prevents `flutter_secure_storage` key errors after a backup restore.
+- `minSdk` must be at least 24.
+- Using `http://10.0.2.2` during development requires `android:usesCleartextTraffic="true"` in the `debug` manifest.
 
-## ساختار
+## Project structure
+
 ```
-lib/core        config، network (dio, interceptor, ApiFailure)، storage، utils
-lib/features    auth / profile / home   (data -> application -> presentation)
-lib/router      go_router و redirect
-test            unit و widget با adapter جعلی dio
+lib/core        config, network (dio, interceptor, ApiFailure), storage, utils
+lib/features    auth / profile / home / doctors / booking / appointments
+                (data -> application -> presentation)
+lib/router      go_router and redirect logic
+test            unit and widget tests using a fake dio adapter
 ```
 
-## مفاهیم
-- **Riverpod**: `Provider` برای وابستگی‌ها (مثل DI container، با override در تست). `Notifier` نگه‌دارنده‌ی state است؛ `ref.watch` در `build` برای rebuild و `ref.read` در eventها. `autoDispose` state را با بسته شدن صفحه پاک می‌کند و بعد از هر `await` باید `ref.mounted` بررسی شود.
-- **go_router**: صفحه‌ها `Navigator.push` نمی‌کنند. فقط `SessionState` عوض می‌شود و `sessionRedirect` مقصد را تعیین می‌کند (شبیه middleware).
-- **freezed**: از classهای کوتاه، `==`، `copyWith` و `fromJson` تولید می‌کند. `sealed` یعنی `switch` باید همه‌ی حالت‌ها را پوشش دهد. بعد از تغییر مدل‌ها `dart run build_runner build` (یا `watch`) را اجرا کنید.
+## Key concepts
 
-## وب (PWA)
-- API باید CORS مجاز بدهد؛ `flutter_secure_storage` فقط روی HTTPS یا localhost کار می‌کند و روی وب امنیت Keystore را ندارد.
-- برای خواندن `Retry-After` در مرورگر باید در Laravel `exposed_headers` تنظیم شود؛ فعلاً از `retry_after` بدنه یا ۶۰ ثانیه استفاده می‌شود.
+- **Riverpod**: `Provider` is used for dependencies, like a DI container that can be overridden in tests. A `Notifier` holds state. Use `ref.watch` inside `build` to rebuild and `ref.read` inside event handlers. `autoDispose` clears state when the screen closes, so check `ref.mounted` after every `await`.
+- **go_router**: screens never call `Navigator.push`. Only `SessionState` changes, and `sessionRedirect` decides the destination (similar to middleware).
+- **freezed**: generates concise classes with `==`, `copyWith` and `fromJson`. A `sealed` type means a `switch` must cover every case. After changing models, run `dart run build_runner build` (or `watch`).
 
-## فونت
-Vazirmatn 33.0.3، مجوز OFL (`assets/fonts/OFL.txt`).
+## Web (PWA)
+
+- The API must allow CORS. `flutter_secure_storage` only works over HTTPS or on localhost, and on the web it does not have Keystore-level security.
+- To read the `Retry-After` header in the browser, `exposed_headers` must be set in Laravel's CORS config. For now the app falls back to the `retry_after` field in the response body, or 60 seconds.
+
+## Font
+
+Vazirmatn 33.0.3, licensed under the SIL Open Font License (`assets/fonts/OFL.txt`).
