@@ -18,7 +18,8 @@ mixin _$Doctor {
 
  int get id; String? get name; String get specialty; String? get clinicName; String? get clinicAddress;/// ریال
  int? get consultationFee;/// فقط در `GET /doctors/{id}`
- String? get bio;
+ String? get bio;/// آدرس کامل عکس؛ null یعنی عکسی ثبت نشده
+ String? get photoUrl;
 /// Create a copy of Doctor
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -32,20 +33,20 @@ $DoctorCopyWith<Doctor> get copyWith => _$DoctorCopyWithImpl<Doctor>(this as Doc
 @override
 bool operator ==(Object other) {
   final _this = this as Doctor;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Doctor&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.specialty, _this.specialty) || other.specialty == _this.specialty)&&(identical(other.clinicName, _this.clinicName) || other.clinicName == _this.clinicName)&&(identical(other.clinicAddress, _this.clinicAddress) || other.clinicAddress == _this.clinicAddress)&&(identical(other.consultationFee, _this.consultationFee) || other.consultationFee == _this.consultationFee)&&(identical(other.bio, _this.bio) || other.bio == _this.bio));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Doctor&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.specialty, _this.specialty) || other.specialty == _this.specialty)&&(identical(other.clinicName, _this.clinicName) || other.clinicName == _this.clinicName)&&(identical(other.clinicAddress, _this.clinicAddress) || other.clinicAddress == _this.clinicAddress)&&(identical(other.consultationFee, _this.consultationFee) || other.consultationFee == _this.consultationFee)&&(identical(other.bio, _this.bio) || other.bio == _this.bio)&&(identical(other.photoUrl, _this.photoUrl) || other.photoUrl == _this.photoUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Doctor;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.specialty,_this.clinicName,_this.clinicAddress,_this.consultationFee,_this.bio);
+  return Object.hash(runtimeType,_this.id,_this.name,_this.specialty,_this.clinicName,_this.clinicAddress,_this.consultationFee,_this.bio,_this.photoUrl);
 }
 
 @override
 String toString() {
   final _this = this as Doctor;
-  return 'Doctor(id: ${_this.id}, name: ${_this.name}, specialty: ${_this.specialty}, clinicName: ${_this.clinicName}, clinicAddress: ${_this.clinicAddress}, consultationFee: ${_this.consultationFee}, bio: ${_this.bio})';
+  return 'Doctor(id: ${_this.id}, name: ${_this.name}, specialty: ${_this.specialty}, clinicName: ${_this.clinicName}, clinicAddress: ${_this.clinicAddress}, consultationFee: ${_this.consultationFee}, bio: ${_this.bio}, photoUrl: ${_this.photoUrl})';
 }
 
 
@@ -56,7 +57,7 @@ abstract mixin class $DoctorCopyWith<$Res>  {
   factory $DoctorCopyWith(Doctor value, $Res Function(Doctor) _then) = _$DoctorCopyWithImpl;
 @useResult
 $Res call({
- int id, String? name, String specialty, String? clinicName, String? clinicAddress, int? consultationFee, String? bio
+ int id, String? name, String specialty, String? clinicName, String? clinicAddress, int? consultationFee, String? bio, String? photoUrl
 });
 
 
@@ -73,7 +74,7 @@ class _$DoctorCopyWithImpl<$Res>
 
 /// Create a copy of Doctor
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = freezed,Object? specialty = null,Object? clinicName = freezed,Object? clinicAddress = freezed,Object? consultationFee = freezed,Object? bio = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = freezed,Object? specialty = null,Object? clinicName = freezed,Object? clinicAddress = freezed,Object? consultationFee = freezed,Object? bio = freezed,Object? photoUrl = freezed,}) {
   return _then(Doctor(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -82,6 +83,7 @@ as String,clinicName: freezed == clinicName ? _self.clinicName : clinicName // i
 as String?,clinicAddress: freezed == clinicAddress ? _self.clinicAddress : clinicAddress // ignore: cast_nullable_to_non_nullable
 as String?,consultationFee: freezed == consultationFee ? _self.consultationFee : consultationFee // ignore: cast_nullable_to_non_nullable
 as int?,bio: freezed == bio ? _self.bio : bio // ignore: cast_nullable_to_non_nullable
+as String?,photoUrl: freezed == photoUrl ? _self.photoUrl : photoUrl // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -167,10 +169,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String? name,  String specialty,  String? clinicName,  String? clinicAddress,  int? consultationFee,  String? bio)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  String? name,  String specialty,  String? clinicName,  String? clinicAddress,  int? consultationFee,  String? bio,  String? photoUrl)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Doctor() when $default != null:
-return $default(_that.id,_that.name,_that.specialty,_that.clinicName,_that.clinicAddress,_that.consultationFee,_that.bio);case _:
+return $default(_that.id,_that.name,_that.specialty,_that.clinicName,_that.clinicAddress,_that.consultationFee,_that.bio,_that.photoUrl);case _:
   return orElse();
 
 }
@@ -188,10 +190,10 @@ return $default(_that.id,_that.name,_that.specialty,_that.clinicName,_that.clini
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String? name,  String specialty,  String? clinicName,  String? clinicAddress,  int? consultationFee,  String? bio)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  String? name,  String specialty,  String? clinicName,  String? clinicAddress,  int? consultationFee,  String? bio,  String? photoUrl)  $default,) {final _that = this;
 switch (_that) {
 case _Doctor():
-return $default(_that.id,_that.name,_that.specialty,_that.clinicName,_that.clinicAddress,_that.consultationFee,_that.bio);case _:
+return $default(_that.id,_that.name,_that.specialty,_that.clinicName,_that.clinicAddress,_that.consultationFee,_that.bio,_that.photoUrl);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -208,10 +210,10 @@ return $default(_that.id,_that.name,_that.specialty,_that.clinicName,_that.clini
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String? name,  String specialty,  String? clinicName,  String? clinicAddress,  int? consultationFee,  String? bio)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  String? name,  String specialty,  String? clinicName,  String? clinicAddress,  int? consultationFee,  String? bio,  String? photoUrl)?  $default,) {final _that = this;
 switch (_that) {
 case _Doctor() when $default != null:
-return $default(_that.id,_that.name,_that.specialty,_that.clinicName,_that.clinicAddress,_that.consultationFee,_that.bio);case _:
+return $default(_that.id,_that.name,_that.specialty,_that.clinicName,_that.clinicAddress,_that.consultationFee,_that.bio,_that.photoUrl);case _:
   return null;
 
 }
@@ -223,7 +225,7 @@ return $default(_that.id,_that.name,_that.specialty,_that.clinicName,_that.clini
 @JsonSerializable()
 
 class _Doctor extends Doctor {
-  const _Doctor({required this.id, this.name, required this.specialty, this.clinicName, this.clinicAddress, this.consultationFee, this.bio}): super._();
+  const _Doctor({required this.id, this.name, required this.specialty, this.clinicName, this.clinicAddress, this.consultationFee, this.bio, this.photoUrl}): super._();
   factory _Doctor.fromJson(Map<String, dynamic> json) => _$DoctorFromJson(json);
 
 @override final  int id;
@@ -235,6 +237,8 @@ class _Doctor extends Doctor {
 @override final  int? consultationFee;
 /// فقط در `GET /doctors/{id}`
 @override final  String? bio;
+/// آدرس کامل عکس؛ null یعنی عکسی ثبت نشده
+@override final  String? photoUrl;
 
 /// Create a copy of Doctor
 /// with the given fields replaced by the non-null parameter values.
@@ -249,18 +253,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Doctor&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.specialty, specialty) || other.specialty == specialty)&&(identical(other.clinicName, clinicName) || other.clinicName == clinicName)&&(identical(other.clinicAddress, clinicAddress) || other.clinicAddress == clinicAddress)&&(identical(other.consultationFee, consultationFee) || other.consultationFee == consultationFee)&&(identical(other.bio, bio) || other.bio == bio));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Doctor&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.specialty, specialty) || other.specialty == specialty)&&(identical(other.clinicName, clinicName) || other.clinicName == clinicName)&&(identical(other.clinicAddress, clinicAddress) || other.clinicAddress == clinicAddress)&&(identical(other.consultationFee, consultationFee) || other.consultationFee == consultationFee)&&(identical(other.bio, bio) || other.bio == bio)&&(identical(other.photoUrl, photoUrl) || other.photoUrl == photoUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,specialty,clinicName,clinicAddress,consultationFee,bio);
+    return Object.hash(runtimeType,id,name,specialty,clinicName,clinicAddress,consultationFee,bio,photoUrl);
 }
 
 @override
 String toString() {
-    return 'Doctor(id: $id, name: $name, specialty: $specialty, clinicName: $clinicName, clinicAddress: $clinicAddress, consultationFee: $consultationFee, bio: $bio)';
+    return 'Doctor(id: $id, name: $name, specialty: $specialty, clinicName: $clinicName, clinicAddress: $clinicAddress, consultationFee: $consultationFee, bio: $bio, photoUrl: $photoUrl)';
 }
 
 
@@ -271,7 +275,7 @@ abstract mixin class _$DoctorCopyWith<$Res> implements $DoctorCopyWith<$Res> {
   factory _$DoctorCopyWith(_Doctor value, $Res Function(_Doctor) _then) = __$DoctorCopyWithImpl;
 @override @useResult
 $Res call({
- int id, String? name, String specialty, String? clinicName, String? clinicAddress, int? consultationFee, String? bio
+ int id, String? name, String specialty, String? clinicName, String? clinicAddress, int? consultationFee, String? bio, String? photoUrl
 });
 
 
@@ -288,7 +292,7 @@ class __$DoctorCopyWithImpl<$Res>
 
 /// Create a copy of Doctor
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = freezed,Object? specialty = null,Object? clinicName = freezed,Object? clinicAddress = freezed,Object? consultationFee = freezed,Object? bio = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = freezed,Object? specialty = null,Object? clinicName = freezed,Object? clinicAddress = freezed,Object? consultationFee = freezed,Object? bio = freezed,Object? photoUrl = freezed,}) {
   return _then(_Doctor(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -297,6 +301,7 @@ as String,clinicName: freezed == clinicName ? _self.clinicName : clinicName // i
 as String?,clinicAddress: freezed == clinicAddress ? _self.clinicAddress : clinicAddress // ignore: cast_nullable_to_non_nullable
 as String?,consultationFee: freezed == consultationFee ? _self.consultationFee : consultationFee // ignore: cast_nullable_to_non_nullable
 as int?,bio: freezed == bio ? _self.bio : bio // ignore: cast_nullable_to_non_nullable
+as String?,photoUrl: freezed == photoUrl ? _self.photoUrl : photoUrl // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

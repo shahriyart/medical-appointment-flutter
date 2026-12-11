@@ -19,6 +19,9 @@ abstract class Doctor with _$Doctor {
 
     /// فقط در `GET /doctors/{id}`
     String? bio,
+
+    /// آدرس کامل عکس؛ null یعنی عکسی ثبت نشده
+    String? photoUrl,
   }) = _Doctor;
 
   factory Doctor.fromJson(Map<String, dynamic> json) => _$DoctorFromJson(json);

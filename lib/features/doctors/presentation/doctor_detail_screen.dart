@@ -78,7 +78,7 @@ class _DoctorDetailScreenState extends ConsumerState<DoctorDetailScreen> {
             children: [
               Row(
                 children: [
-                  DoctorAvatar(name: d.displayName, radius: 36),
+                  DoctorAvatar(name: d.displayName, photoUrl: d.photoUrl, radius: 36),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(
